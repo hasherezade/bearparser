@@ -226,11 +226,9 @@ uint64_t DelayImpFuncWrapper::getOrdinal()
     uint64_t addr = this->getNumValue(NAMETHUNK_ADDR, &isOk);
     if (!isOk || addr == INVALID_ADDR) return INVALID_ADDR;
 
-    size_t fieldSize = this->ptrLen() * 8; // in bits!
-    size_t shiftSize = (sizeof(addr) - fieldSize) + 1;
-
-    uint64_t shiftedVal = (addr << shiftSize) >> shiftSize;
-    return shiftedVal;
+    // clear the flag that marks an import by ordinal
+    const uint64_t ordinalFlag = isBit64() ? ORDINAL_FLAG64 : ORDINAL_FLAG32;
+    return addr & ~ordinalFlag;
 }
 
 char* DelayImpFuncWrapper::getFunctionName()
