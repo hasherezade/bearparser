@@ -102,6 +102,8 @@ void FileHdrWrapper::initMachine()
     s_machine[M_RISCV32] = "RISC-V 32-bit Address Space";
     s_machine[M_RISCV64] = "RISC-V 64-bit Address Space";
     s_machine[M_RISCV128] = "RISC-V 128-bit Address Space";
+    s_machine[M_ARM64EC] = "ARM64EC";
+    s_machine[M_ARM64X] = "ARM64X";
     s_machine[M_ARM64LE] = "ARM64 Little Endian";
     s_machine[M_LOONGARCH32] = "LoongArch 32-bit Processor Family";
     s_machine[M_LOONGARCH64] = "LoongArch 64-bit Processor Family";

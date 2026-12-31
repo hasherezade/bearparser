@@ -219,6 +219,8 @@ enum file_machine {
     M_RISCV32 = 0x5032,     // RISC-V 32-bit address space
     M_RISCV64 = 0x5064,     // RISC-V 64-bit address space
     M_RISCV128 = 0x5128,    // RISC-V 128-bit address space
+    M_ARM64EC = 0xa641,
+    M_ARM64X = 0xa64e,
     M_ARM64LE = 0xaa64,     //ARM64 little endian
     M_LOONGARCH32 = 0x6232, //LoongArch 32-bit processor family
     M_LOONGARCH64 = 0x6264, //LoongArch 64-bit processor family
