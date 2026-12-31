@@ -15,4 +15,5 @@ jobs:
 
     - name: Static analysis
       run: |
+        mkdir -p build/cppcheck
         cppcheck --project=bearparser.cppcheck --error-exitcode=1 --enable=warning
