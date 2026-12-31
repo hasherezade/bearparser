@@ -61,13 +61,18 @@ Executable::exe_arch PECore::getHdrArch() const
     if (!this->fHdr) {
         return Executable::ARCH_UNKNOWN;
     }
-    if (this->fHdr->Machine == M_I386 || this->fHdr->Machine == M_AMD64) {
+    switch (this->fHdr->Machine) {
+    case M_I386:
+    case M_AMD64:
         return Executable::ARCH_INTEL;
-    }
-    if (this->fHdr->Machine == M_ARM || this->fHdr->Machine == M_ARM64LE) {
+    case M_ARM:
+    case M_THUMB:
+    case M_THUMB2:
+    case M_ARM64LE:
         return Executable::ARCH_ARM;
+    default:
+        return Executable::ARCH_UNKNOWN;
     }
-    return Executable::ARCH_UNKNOWN;
 }
 
 offset_t PECore::peSignatureOffset() const
